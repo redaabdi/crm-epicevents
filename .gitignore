@@ -1,0 +1,11 @@
+.env
+.DS_Store
+bin
+include
+lib
+.Python
+tests/
+.envrc
+__pycache__
+pyvenv.cfg
+CACHEDIR.TAG
