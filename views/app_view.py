@@ -1,6 +1,7 @@
 from rich.console import Console
 from rich.prompt import Prompt, Confirm
 from decimal import Decimal, InvalidOperation
+from datetime import datetime
 
 console = Console()
 
@@ -29,7 +30,7 @@ def show_menu(title, labels):
     )
     return int(choice) - 1
 
-def ask_new_field(message, required=True, password=False, decimal=False, lower=False):
+def ask_new_field(message, required=True, password=False, decimal=False, lower=False, date=False, integer=False):
     while True :
         if password :
             field = Prompt.ask(message, password=True)
@@ -44,9 +45,21 @@ def ask_new_field(message, required=True, password=False, decimal=False, lower=F
             except InvalidOperation :
                 show_error("Le champ doit être un nombre décimal")
                 continue
+        if date :
+            try :
+                field = datetime.strptime(field, "%d/%m/%Y")
+            except ValueError :
+                show_error("Format attendu : JJ/MM/AAAA")
+                continue
+        if integer :
+            try :
+                field = int(field)
+            except ValueError :
+                show_error("Le champ doit être un nombre entier")
+                continue
         return field.lower() if lower else field
 
-def ask_update_field(message, default_field, password=False, decimal=False, lower=False):
+def ask_update_field(message, default_field, password=False, decimal=False, lower=False, date=False, integer=False):
     while True :
         if password :
             field = Prompt.ask(message, password=True, default=default_field)
@@ -58,7 +71,20 @@ def ask_update_field(message, default_field, password=False, decimal=False, lowe
             except InvalidOperation :
                 show_error("Le champ doit être un nombre décimal")
                 continue
+        if date :
+            try :
+                field = datetime.strptime(field, "%d/%m/%Y")
+            except ValueError :
+                show_error("Format attendu : JJ/MM/AAAA")
+                continue
+        if integer :
+            try :
+                field = int(field)
+            except ValueError :
+                show_error("Le champ doit être un nombre entier")
+                continue
         return field.lower() if lower else field
+    
 
 
 

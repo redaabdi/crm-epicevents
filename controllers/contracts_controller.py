@@ -22,6 +22,8 @@ def display_contracts_user(session):
     user = authentication_controller.get_user_from_token(session)
     if not user:
         return
+    if not has_permission(user, "read_my_contracts"):
+        return
     contracts_user = session.scalars(
         select(Contract)
         .options(joinedload(Contract.client))
@@ -34,6 +36,8 @@ def display_contracts_user(session):
 def display_contracts_user_not_signed(session):
     user = authentication_controller.get_user_from_token(session)
     if not user:
+        return
+    if not has_permission(user, "read_my_contracts"):
         return
     contracts_user_not_signed = session.scalars(
         select(Contract)
@@ -48,6 +52,9 @@ def display_contracts_user_not_paid(session):
     user = authentication_controller.get_user_from_token(session)
     if not user:
         return
+    if not has_permission(user, "read_my_contracts"):
+        return
+    
     contracts_user_not_paid = session.scalars(
         select(Contract)
         .options(joinedload(Contract.client))

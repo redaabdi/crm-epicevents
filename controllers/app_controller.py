@@ -1,6 +1,6 @@
 from services.database import SessionLocal
 from views import app_view, authentication_view
-from controllers import authentication_controller, collaborators_controller, clients_controller, contracts_controller
+from controllers import authentication_controller, collaborators_controller, clients_controller, contracts_controller, events_controller
 from services.permissions import has_permission
 from services import jwt_service
 
@@ -32,7 +32,7 @@ def main_menu(session):
         ("Gérer les collaborateurs", None, manage_collaborators_menu),
         ("Gérer les clients", None, manage_clients_menu),
         ("Gérer les contrats", None, manage_contracts_menu),
-        ("Gérer les évènements", None, None),
+        ("Gérer les évènements", None, manage_events_menu),
         ("Se déconnecter", None, logout)
     ]
     menu_engine("EPICEVENTS", options, session)
@@ -75,6 +75,23 @@ def display_contracts_menu(session):
     ]
     menu_engine("EPICEVENTS - CONTRACTS", options, session)
 
+def manage_events_menu(session):
+    options = [
+        ("Afficher les évènements", None, display_events_menu),
+        ("Créer un évènement", "create_event", events_controller.create_event),
+        ("Modifier un évènement", "update_event", events_controller.update_event),
+        ("Retour", None, go_back)
+    ]
+    menu_engine("EPICEVENTS - EVENTS", options, session)
+
+def display_events_menu(session):
+    options = [
+        ("Afficher tous les évènements", None, events_controller.display_all_events),
+        ("Afficher les évènements sans support associé", "read_events_no_support", events_controller.display_events_no_support),
+        ("Afficher mes évènements", "read_my_events", events_controller.display_my_events),
+        ("Retour", None, go_back)
+    ]
+    menu_engine("EPICEVENTS - EVENTS", options, session)
 
 def menu_engine(title, options, session, requires_login=True):
     """options = liste de (libellé, permission requise ou None, fonction)."""
