@@ -1,10 +1,14 @@
 import os
-from dotenv import load_dotenv
-from sqlalchemy import create_engine, text
-from sqlalchemy.engine import URL
 
+from dotenv import load_dotenv
+from sqlalchemy import create_engine
+from sqlalchemy.engine import URL
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
+
+# Lit le fichier .env
 load_dotenv()
 
+# Adresse de connexion à PostgreSQL
 url = URL.create(
     drivername="postgresql+psycopg2",
     username=os.getenv("DB_USER"),
@@ -14,8 +18,10 @@ url = URL.create(
     database=os.getenv("DB_NAME"),
 )
 
+# Point d'entrée vers la base
 engine = create_engine(url)
 
-with engine.connect() as conn:
-    print(conn.execute(text("SELECT version()")).scalar())
-    print("Connexion OK ✅")
+SessionLocal = sessionmaker(bind=engine)
+
+class Base(DeclarativeBase):
+    """Classe mère de tous les modèles."""

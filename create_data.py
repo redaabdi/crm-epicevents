@@ -1,15 +1,27 @@
+from getpass import getpass
+
 from sqlalchemy import select
-from sqlalchemy.orm import Session
 
-from database import engine
-from models import Department  # importer les modèles les enregistre dans Base
+from database import Base, SessionLocal, engine
+from models.models import Collaborator, Department
+from security import hash_password
 
-# Ajouter les trois départements s'ils n'existent pas encore
-with Session(engine) as session:
-    for name in ["commercial", "support", "gestion"]:
-        existing = session.scalar(select(Department).where(Department.name == name))
-        if existing is None:
-            session.add(Department(name=name))
+Base.metadata.create_all(engine)
+#Departements et un collaborateur = essentiel pour commencer
+with SessionLocal() as session:
+    for name in ("gestion", "commercial", "support"):
+        session.add(Department(name=name))
+        session.commit()
+
+    # Le collaborateur de gestion
+    gestion = session.scalar(select(Department).where(Department.name == "gestion"))
+    session.add(
+        Collaborator(
+            employee_number="E001",
+            full_name="Super collab",
+            email="supercollab@epicevents.com",
+            password_hash=hash_password("supercollab@epicevents.com"),
+            department=gestion,
+        )
+    )
     session.commit()
-
-print("Départements créés.")
