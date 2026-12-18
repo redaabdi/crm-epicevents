@@ -14,7 +14,7 @@ def display_collaborators(session):
         return
     collaborators = session.scalars(
         select(Collaborator)
-        .options(joinedload(Collaborator.department)) #eviter lazyloading
+        .options(joinedload(Collaborator.department))
         .order_by(Collaborator.id)
     ).all()
 
@@ -46,7 +46,7 @@ def create_collaborator(session):
         full_name=data["full_name"],
         email=data["email"],
         password_hash=hash_password(data["password"]),
-        department_id=departments[data["department_index"]].id,
+        department_id=data["department_id"],
     )
     session.add(collaborator)
     session.commit()

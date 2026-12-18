@@ -75,7 +75,6 @@ def ask_update_event(event, support_collaborators):
     console.print("\n[dim italic]Entrée = conserver la valeur actuelle.[/dim italic]")
     name = ask_update_field("Nom de l'évènement", default_field=event.name)
     console.print("\nCollaborateurs de support :")
-    console.print("\nCollaborateurs de support :")
     console.print("0. Aucun support")
     for s in support_collaborators:
         console.print(f"{s.id}. {s.full_name} ({s.employee_number})")

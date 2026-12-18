@@ -7,8 +7,3 @@ PERMISSIONS = {
 
 def has_permission(user, permission):
     return permission in PERMISSIONS.get(user.department.name, set())
-
-
-# def require_permission(user, permission):
-#     if not has_permission(user, permission):
-#         raise PermissionError("Vous n'avez pas le droit d'effectuer cette action.")

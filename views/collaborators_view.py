@@ -37,7 +37,7 @@ def ask_new_collaborator(departments):
         "full_name": full_name,
         "email": email,
         "password": password,
-        "department_index": int(choice) - 1,
+        "department_id": departments[int(choice) - 1].id,
     }
 
 def ask_choose_collaborator(collaborators):
