@@ -71,18 +71,9 @@ def ask_choose_event(events, message):
     return events[int(choice) - 1]
 
 
-def ask_update_event(event, support_collaborators):
+def ask_update_event_for_support(event):
     console.print("\n[dim italic]Entrée = conserver la valeur actuelle.[/dim italic]")
     name = ask_update_field("Nom de l'évènement", default_field=event.name)
-    console.print("\nCollaborateurs de support :")
-    console.print("0. Aucun support")
-    for s in support_collaborators:
-        console.print(f"{s.id}. {s.full_name} ({s.employee_number})")
-    support_id = Prompt.ask(
-        "Associer un collaborateur de support",
-        choices=["0"] + [str(s.id) for s in support_collaborators],
-        default=str(event.support_collaborator_id or 0),
-    )
     date_start = ask_update_field("Date de début", default_field=event.date_start.strftime("%d/%m/%Y"), date=True)
     date_end = ask_update_field("Date de fin",default_field=event.date_end.strftime("%d/%m/%Y"), date=True)
     location = ask_update_field("Adresse", default_field=event.location)
@@ -93,8 +84,23 @@ def ask_update_event(event, support_collaborators):
         "name": name,
         "date_start": date_start,
         "date_end": date_end,
-        "support_collaborator_id": int(support_id) or None,
         "location": location,
         "attendees": attendees,
         "notes": notes
+    }
+
+def ask_update_event_for_gestion(event, support_collaborators) :
+    console.print("\n[dim italic]Entrée = conserver la valeur actuelle.[/dim italic]")
+    console.print("\nCollaborateurs de support :")
+    console.print("0. Aucun support")
+    for s in support_collaborators:
+        console.print(f"{s.id}. {s.full_name} ({s.employee_number})")
+    support_id = Prompt.ask(
+        "Associer un collaborateur de support",
+        choices=["0"] + [str(s.id) for s in support_collaborators],
+        default=str(event.support_collaborator_id or 0),
+    )
+
+    return {
+        "support_collaborator_id": int(support_id) or None,
     }

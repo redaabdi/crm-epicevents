@@ -47,6 +47,5 @@ def load_token():
         return TOKEN_FILE.read_text().strip()
     return None
 
-
 def delete_token():
     TOKEN_FILE.unlink(missing_ok=True)

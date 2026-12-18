@@ -98,27 +98,29 @@ def update_event(session):
                                      .options(joinedload(Event.contract).joinedload(Contract.client))
                                      ).all()
         event = events_view.ask_choose_event(all_events, "Choisissez parmi tout les évènements  :")
+        if not event :
+            return
+        supports = session.scalars(
+                select(Collaborator).join(Collaborator.department)
+                .where(Department.name == "support")
+            ).all()
+        data = events_view.ask_update_event_for_gestion(event, supports)
+        event.support_collaborator_id = data["support_collaborator_id"]
     elif user.department.name == "support" :
         events_user = session.scalars(select(Event)
                                       .options(joinedload(Event.contract).joinedload(Contract.client))
                                       .where(Event.support_collaborator  == user)).all()
         event = events_view.ask_choose_event(events_user, "Choisissez parmi les évènements dont vous êtes responsables :")
+        if not event :
+            return
+        data = events_view.ask_update_event_for_support(event)
+        event.name = data["name"]
+        event.date_start = data["date_start"]
+        event.date_end = data["date_end"]
+        event.location = data["location"]
+        event.attendees = data["attendees"]
+        event.notes = data["notes"]
     
-    if not event :
-        return
-    supports = session.scalars(
-        select(Collaborator).join(Collaborator.department)
-        .where(Department.name == "support")
-    ).all()
-    data = events_view.ask_update_event(event, supports)
-
-    event.name = data["name"]
-    event.date_start = data["date_start"]
-    event.date_end = data["date_end"]
-    event.support_collaborator_id = data["support_collaborator_id"]
-    event.location = data["location"]
-    event.attendees = data["attendees"]
-    event.notes = data["notes"]
 
     session.commit()
     app_view.show_success(f"Évènement « {event.name} » mis à jour.")

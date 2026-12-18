@@ -24,3 +24,4 @@ def get_user_from_token(session):
             return user_token
     app_view.show_error("Session expirée, reconnectez-vous.")
     return None
+
