@@ -1,6 +1,12 @@
 from services.database import SessionLocal
 from views import app_view, authentication_view
-from controllers import authentication_controller, collaborators_controller, clients_controller, contracts_controller, events_controller
+from controllers import (
+    authentication_controller,
+    collaborators_controller,
+    clients_controller,
+    contracts_controller,
+    events_controller
+    )
 from services.permissions import has_permission
 from services import jwt_service
 
