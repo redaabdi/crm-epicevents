@@ -16,8 +16,11 @@ def show_collaborators(collaborators):
     table.add_column("Email")
     table.add_column("Département")
     for c in collaborators:
-        table.add_row(c.employee_number, c.full_name, c.email, c.department.name)
+        table.add_row(
+            c.employee_number, c.full_name, c.email, c.department.name
+        )
     console.print(table)
+
 
 def ask_new_collaborator(departments):
     employee_number = ask_new_field("Numéro d'employé")
@@ -40,11 +43,14 @@ def ask_new_collaborator(departments):
         "department_id": departments[int(choice) - 1].id,
     }
 
+
 def ask_choose_collaborator(collaborators):
     console.print("\nChoisissez parmi les collaborateurs :")
     console.print("0. Annuler")
     for i, c in enumerate(collaborators, start=1):
-        console.print(f"{i}. {c.full_name} ({c.employee_number}) - {c.department.name}")
+        console.print(
+            f"{i}. {c.full_name} ({c.employee_number}) - {c.department.name}"
+        )
     choice = Prompt.ask(
         "Votre choix",
         choices=[str(i) for i in range(0, len(collaborators) + 1)],
@@ -53,15 +59,26 @@ def ask_choose_collaborator(collaborators):
         return None
     return collaborators[int(choice) - 1]
 
+
 def ask_update_collaborator(collaborator, departments):
-    console.print("\n[dim italic]Entrée = conserver la valeur actuelle.[/dim italic]")
-    employee_number = ask_update_field("Numéro d'employé", default_field=collaborator.employee_number)
-    full_name = ask_update_field("Nom complet", default_field=collaborator.full_name)
-    email = ask_update_field("Email", default_field=collaborator.email, lower=True)
-    password = ask_update_field("Mot de passe", default_field="", password=True)
+    console.print(
+        "\n[dim italic]Entrée = conserver la valeur actuelle.[/dim italic]"
+    )
+    employee_number = ask_update_field(
+        "Numéro d'employé", default_field=collaborator.employee_number
+    )
+    full_name = ask_update_field(
+        "Nom complet", default_field=collaborator.full_name
+    )
+    email = ask_update_field(
+        "Email", default_field=collaborator.email, lower=True
+    )
+    password = ask_update_field(
+        "Mot de passe", default_field="", password=True
+    )
 
     console.print("\nDépartement :")
-    for department in departments :
+    for department in departments:
         console.print(f"{department.id}. {department.name}")
     department_id = Prompt.ask(
         "Département",

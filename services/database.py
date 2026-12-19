@@ -23,5 +23,6 @@ engine = create_engine(url)
 
 SessionLocal = sessionmaker(bind=engine)
 
+
 class Base(DeclarativeBase):
     """Classe mère de tous les modèles."""

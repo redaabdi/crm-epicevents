@@ -5,6 +5,7 @@ from views.app_view import ask_new_field, ask_update_field
 
 console = Console()
 
+
 def show_events(events):
     if not events:
         console.print("Aucun évènement associé à la base.")
@@ -25,18 +26,26 @@ def show_events(events):
             e.contract.client.full_name,
             e.date_start.strftime("%d/%m/%Y"),
             e.date_end.strftime("%d/%m/%Y"),
-            e.support_collaborator.full_name if e.support_collaborator else "Non assigné",
+            (
+                e.support_collaborator.full_name
+                if e.support_collaborator
+                else "Non assigné"
+            ),
             e.location,
             str(e.attendees),
-            e.notes
+            e.notes,
         )
     console.print(table)
+
 
 def ask_new_event(contracts):
     name = ask_new_field("Nom de l'évènement")
     console.print("\n Contrats dont vous êtes responsable du client :")
     for i, c in enumerate(contracts, start=1):
-        console.print(f"{i}. Contrat nº{c.id} ({c.client.full_name}) - Créé le {c.date_created}")
+        console.print(
+            f"{i}. Contrat nº{c.id} ({c.client.full_name}) - "
+            f"Créé le {c.date_created}"
+        )
     choice = Prompt.ask(
         "Contrat lié à cet évènement :",
         choices=[str(i) for i in range(1, len(contracts) + 1)],
@@ -54,14 +63,18 @@ def ask_new_event(contracts):
         "date_end": date_end,
         "location": location,
         "attendees": attendees,
-        "notes": notes
+        "notes": notes,
     }
+
 
 def ask_choose_event(events, message):
     console.print(f"\n{message}")
     console.print("0. Annuler")
     for i, e in enumerate(events, start=1):
-        console.print(f"{i}. Évènement {e.name} pour le client {e.contract.client.full_name}")
+        console.print(
+            f"{i}. Évènement {e.name} pour le client "
+            f"{e.contract.client.full_name}"
+        )
     choice = Prompt.ask(
         "Votre choix",
         choices=[str(i) for i in range(0, len(events) + 1)],
@@ -72,12 +85,24 @@ def ask_choose_event(events, message):
 
 
 def ask_update_event_for_support(event):
-    console.print("\n[dim italic]Entrée = conserver la valeur actuelle.[/dim italic]")
+    console.print(
+        "\n[dim italic]Entrée = conserver la valeur actuelle.[/dim italic]"
+    )
     name = ask_update_field("Nom de l'évènement", default_field=event.name)
-    date_start = ask_update_field("Date de début", default_field=event.date_start.strftime("%d/%m/%Y"), date=True)
-    date_end = ask_update_field("Date de fin",default_field=event.date_end.strftime("%d/%m/%Y"), date=True)
+    date_start = ask_update_field(
+        "Date de début",
+        default_field=event.date_start.strftime("%d/%m/%Y"),
+        date=True,
+    )
+    date_end = ask_update_field(
+        "Date de fin",
+        default_field=event.date_end.strftime("%d/%m/%Y"),
+        date=True,
+    )
     location = ask_update_field("Adresse", default_field=event.location)
-    attendees = ask_update_field("Nombre d'invités",default_field=str(event.attendees), integer=True)
+    attendees = ask_update_field(
+        "Nombre d'invités", default_field=str(event.attendees), integer=True
+    )
     notes = ask_update_field("Notes (facultatif)", default_field=event.notes)
 
     return {
@@ -86,11 +111,14 @@ def ask_update_event_for_support(event):
         "date_end": date_end,
         "location": location,
         "attendees": attendees,
-        "notes": notes
+        "notes": notes,
     }
 
-def ask_update_event_for_gestion(event, support_collaborators) :
-    console.print("\n[dim italic]Entrée = conserver la valeur actuelle.[/dim italic]")
+
+def ask_update_event_for_gestion(event, support_collaborators):
+    console.print(
+        "\n[dim italic]Entrée = conserver la valeur actuelle.[/dim italic]"
+    )
     console.print("\nCollaborateurs de support :")
     console.print("0. Aucun support")
     for s in support_collaborators:

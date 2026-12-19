@@ -14,7 +14,9 @@ class Department(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(unique=True)
 
-    collaborators: Mapped[list["Collaborator"]] = relationship(back_populates="department")
+    collaborators: Mapped[list["Collaborator"]] = relationship(
+        back_populates="department"
+    )
 
 
 class Collaborator(Base):
@@ -27,9 +29,15 @@ class Collaborator(Base):
     password_hash: Mapped[str]
     department_id: Mapped[int] = mapped_column(ForeignKey("departments.id"))
 
-    department: Mapped["Department"] = relationship(back_populates="collaborators")
-    clients: Mapped[list["Client"]] = relationship(back_populates="commercial_collaborator")
-    events: Mapped[list["Event"]] = relationship(back_populates="support_collaborator")
+    department: Mapped["Department"] = relationship(
+        back_populates="collaborators"
+    )
+    clients: Mapped[list["Client"]] = relationship(
+        back_populates="commercial_collaborator"
+    )
+    events: Mapped[list["Event"]] = relationship(
+        back_populates="support_collaborator"
+    )
 
 
 class Client(Base):
@@ -44,10 +52,15 @@ class Client(Base):
     date_updated: Mapped[datetime] = mapped_column(
         default=datetime.now, onupdate=datetime.now
     )
-    commercial_collaborator_id: Mapped[int] = mapped_column(ForeignKey("collaborators.id"))
+    commercial_collaborator_id: Mapped[int] = mapped_column(
+        ForeignKey("collaborators.id")
+    )
 
-    commercial_collaborator: Mapped["Collaborator"] = relationship(back_populates="clients")
+    commercial_collaborator: Mapped["Collaborator"] = relationship(
+        back_populates="clients"
+    )
     contracts: Mapped[list["Contract"]] = relationship(back_populates="client")
+
 
 class Contract(Base):
     __tablename__ = "contracts"
@@ -71,10 +84,14 @@ class Event(Base):
     contract_id: Mapped[int] = mapped_column(ForeignKey("contracts.id"))
     date_start: Mapped[datetime]
     date_end: Mapped[datetime]
-    support_collaborator_id: Mapped[Optional[int]] = mapped_column(ForeignKey("collaborators.id"))
+    support_collaborator_id: Mapped[Optional[int]] = mapped_column(
+        ForeignKey("collaborators.id")
+    )
     location: Mapped[str]
     attendees: Mapped[int]
     notes: Mapped[Optional[str]] = mapped_column(Text)
 
     contract: Mapped["Contract"] = relationship(back_populates="event")
-    support_collaborator: Mapped[Optional["Collaborator"]] = relationship(back_populates="events")
+    support_collaborator: Mapped[Optional["Collaborator"]] = relationship(
+        back_populates="events"
+    )

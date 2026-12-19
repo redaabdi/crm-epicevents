@@ -3,8 +3,8 @@ from rich.table import Table
 from rich.prompt import Prompt
 from views.app_view import ask_new_field, ask_update_field
 
-
 console = Console()
+
 
 def show_clients(clients):
     if not clients:
@@ -35,6 +35,7 @@ def show_clients(clients):
         )
     console.print(table)
 
+
 def ask_new_client():
     full_name = ask_new_field("Nom complet")
     email = ask_new_field("Email", lower=True)
@@ -45,8 +46,9 @@ def ask_new_client():
         "full_name": full_name,
         "email": email,
         "phone_number": phone_number,
-        "company_name": company_name
+        "company_name": company_name,
     }
+
 
 def ask_choose_client(clients):
     console.print("\nChoisissez parmi vos clients :")
@@ -61,16 +63,23 @@ def ask_choose_client(clients):
         return None
     return clients[int(choice) - 1]
 
+
 def ask_update_client(client):
-    console.print("\n[dim italic]Entrée = conserver la valeur actuelle.[/dim italic]")
+    console.print(
+        "\n[dim italic]Entrée = conserver la valeur actuelle.[/dim italic]"
+    )
     full_name = ask_update_field("Nom complet", default_field=client.full_name)
     email = ask_update_field("Email", default_field=client.email, lower=True)
-    phone_number = ask_update_field("Phone number", default_field=client.phone_number)
-    company_name = ask_update_field("Company name", default_field=client.company_name)
+    phone_number = ask_update_field(
+        "Phone number", default_field=client.phone_number
+    )
+    company_name = ask_update_field(
+        "Company name", default_field=client.company_name
+    )
 
     return {
         "full_name": full_name,
         "email": email,
         "phone_number": phone_number,
-        "company_name": company_name
+        "company_name": company_name,
     }

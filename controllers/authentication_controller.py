@@ -17,11 +17,10 @@ def authenticate(session, email, password):
 
 def get_user_from_token(session):
     token = jwt_service.load_token()
-    if token :
+    if token:
         collaborator_id = jwt_service.get_user_if_token_valid(token)
-        if collaborator_id :
+        if collaborator_id:
             user_token = session.get(Collaborator, collaborator_id)
             return user_token
     app_view.show_error("Session expirée, reconnectez-vous.")
     return None
-

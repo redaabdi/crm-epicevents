@@ -18,6 +18,7 @@ def _get_secret():
         raise RuntimeError("JWT_SECRET est absent du fichier .env")
     return secret
 
+
 def create_token(collaborator_id):
     now = datetime.now(timezone.utc)
     payload = {
@@ -27,25 +28,29 @@ def create_token(collaborator_id):
     }
     return jwt.encode(payload, _get_secret(), algorithm=ALGORITHM)
 
+
 def get_user_if_token_valid(token):
     try:
         payload = jwt.decode(
             token,
             _get_secret(),
             algorithms=[ALGORITHM],
-            options={"require": ["exp"]}
+            options={"require": ["exp"]},
         )
         return int(payload["sub"])
     except jwt.InvalidTokenError:  # inclut ExpiredSignatureError
         return False
 
+
 def save_token(token):
     TOKEN_FILE.write_text(token)
+
 
 def load_token():
     if TOKEN_FILE.exists():
         return TOKEN_FILE.read_text().strip()
     return None
+
 
 def delete_token():
     TOKEN_FILE.unlink(missing_ok=True)

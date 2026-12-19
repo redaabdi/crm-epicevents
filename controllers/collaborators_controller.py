@@ -22,15 +22,19 @@ def display_collaborators(session):
 
 
 def create_collaborator(session, first_user=False):
-    if not first_user :
+    if not first_user:
         user = authentication_controller.get_user_from_token(session)
         if not user:
             return
         if not has_permission(user, "create_collaborator"):
             return
-        departments = session.scalars(select(Department).order_by(Department.name)).all()
-    else :
-        departments = session.scalars(select(Department).where(Department.name == "gestion")).all()
+        departments = session.scalars(
+            select(Department).order_by(Department.name)
+        ).all()
+    else:
+        departments = session.scalars(
+            select(Department).where(Department.name == "gestion")
+        ).all()
 
     data = collaborators_view.ask_new_collaborator(departments)
 
@@ -55,6 +59,7 @@ def create_collaborator(session, first_user=False):
     session.commit()
     app_view.show_success(f"Collaborateur « {collaborator.full_name} » créé.")
 
+
 def update_collaborator(session):
     user = authentication_controller.get_user_from_token(session)
     if not user:
@@ -62,22 +67,32 @@ def update_collaborator(session):
     if not has_permission(user, "update_collaborator"):
         return
 
-    collaborators = session.scalars(select(Collaborator).options(joinedload(Collaborator.department))).all()
+    collaborators = session.scalars(
+        select(Collaborator).options(joinedload(Collaborator.department))
+    ).all()
     collaborator = collaborators_view.ask_choose_collaborator(collaborators)
-    if not collaborator :
+    if not collaborator:
         return
-    departments = session.scalars(select(Department).order_by(Department.id)).all()
-    data = collaborators_view.ask_update_collaborator(collaborator, departments)
+    departments = session.scalars(
+        select(Department).order_by(Department.id)
+    ).all()
+    data = collaborators_view.ask_update_collaborator(
+        collaborator, departments
+    )
 
     already_exists = session.scalar(
         select(Collaborator).where(
-            ((Collaborator.email == data["email"])
-             | (Collaborator.employee_number == data["employee_number"]))
+            (
+                (Collaborator.email == data["email"])
+                | (Collaborator.employee_number == data["employee_number"])
+            )
             & (Collaborator.id != collaborator.id)
         )
     )
     if already_exists:
-        app_view.show_error("Cet email ou ce numéro d'employé est déjà utilisé.")
+        app_view.show_error(
+            "Cet email ou ce numéro d'employé est déjà utilisé."
+        )
         return
 
     collaborator.employee_number = data["employee_number"]
@@ -88,7 +103,10 @@ def update_collaborator(session):
         collaborator.password_hash = hash_password(data["password"])
 
     session.commit()
-    app_view.show_success(f"Collaborateur « {collaborator.full_name} » modifié.")
+    app_view.show_success(
+        f"Collaborateur « {collaborator.full_name} » modifié."
+    )
+
 
 def delete_collaborator(session):
     user = authentication_controller.get_user_from_token(session)
@@ -97,7 +115,9 @@ def delete_collaborator(session):
     if not has_permission(user, "delete_collaborator"):
         return
 
-    collaborators = session.scalars(select(Collaborator).options(joinedload(Collaborator.department))).all()
+    collaborators = session.scalars(
+        select(Collaborator).options(joinedload(Collaborator.department))
+    ).all()
     collaborator = collaborators_view.ask_choose_collaborator(collaborators)
     if not collaborator:
         return
@@ -110,6 +130,8 @@ def delete_collaborator(session):
         session.commit()
     except SQLAlchemyError:
         session.rollback()
-        app_view.show_error("Suppression impossible : ce collaborateur est lié à des clients.")
+        app_view.show_error(
+            "Suppression impossible : ce collaborateur est lié à des clients."
+        )
         return
-    app_view.show_success(f"Collaborateur supprimé.")
+    app_view.show_success("Collaborateur supprimé.")

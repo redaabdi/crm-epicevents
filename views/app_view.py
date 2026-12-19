@@ -5,17 +5,21 @@ from datetime import datetime
 
 console = Console()
 
+
 def show_error(message):
     console.print(f"[red]{message}[/red]")
+
 
 def show_success(message):
     console.print(f"[green]{message}[/green]")
 
+
 def confirm(message):
     return Confirm.ask(message, default=False)
 
+
 def show_menu(title, labels):
-    space = ' ' * ((32 - len(title)) // 2)
+    space = " " * ((32 - len(title)) // 2)
     console.print("\n[bold blue]================================[/bold blue]")
     console.print(f"[bold blue]{space}{title}[/bold blue]")
     console.print("[bold blue]================================[/bold blue]\n")
@@ -24,67 +28,85 @@ def show_menu(title, labels):
     for label in labels:
         console.print(f"{index}. {label}")
         index += 1
-    console.print("\n[dim italic]Les options affichées dépendent de vos droits.[/dim italic]\n")
+    console.print(
+        "\n[dim italic]Les options affichées"
+        "dépendent de vos droits.[/dim italic]\n"
+    )
     choice = Prompt.ask(
-        "Votre choix", choices=[str(index) for index in range(1, len(labels) + 1)]
+        "Votre choix",
+        choices=[str(index) for index in range(1, len(labels) + 1)],
     )
     return int(choice) - 1
 
-def ask_new_field(message, required=True, password=False, decimal=False, lower=False, date=False, integer=False):
-    while True :
-        if password :
+
+def ask_new_field(
+    message,
+    required=True,
+    password=False,
+    decimal=False,
+    lower=False,
+    date=False,
+    integer=False,
+):
+    while True:
+        if password:
             field = Prompt.ask(message, password=True)
-        else :
+        else:
             field = Prompt.ask(message)
-        if required and not field :
+        if required and not field:
             show_error("Le champ ne peut pas être vide")
             continue
-        if decimal :
-            try :
+        if decimal:
+            try:
                 field = Decimal(field)
-            except InvalidOperation :
+            except InvalidOperation:
                 show_error("Le champ doit être un nombre décimal")
                 continue
-        if date :
-            try :
+        if date:
+            try:
                 field = datetime.strptime(field, "%d/%m/%Y")
-            except ValueError :
+            except ValueError:
                 show_error("Format attendu : JJ/MM/AAAA")
                 continue
-        if integer :
-            try :
+        if integer:
+            try:
                 field = int(field)
-            except ValueError :
+            except ValueError:
                 show_error("Le champ doit être un nombre entier")
                 continue
         return field.lower() if lower else field
 
-def ask_update_field(message, default_field, password=False, decimal=False, lower=False, date=False, integer=False):
-    while True :
-        if password :
+
+def ask_update_field(
+    message,
+    default_field,
+    password=False,
+    decimal=False,
+    lower=False,
+    date=False,
+    integer=False,
+):
+    while True:
+        if password:
             field = Prompt.ask(message, password=True, default=default_field)
-        else :
+        else:
             field = Prompt.ask(message, default=default_field)
-        if decimal :
-            try :
+        if decimal:
+            try:
                 field = Decimal(field)
-            except InvalidOperation :
+            except InvalidOperation:
                 show_error("Le champ doit être un nombre décimal")
                 continue
-        if date :
-            try :
+        if date:
+            try:
                 field = datetime.strptime(field, "%d/%m/%Y")
-            except ValueError :
+            except ValueError:
                 show_error("Format attendu : JJ/MM/AAAA")
                 continue
-        if integer :
-            try :
+        if integer:
+            try:
                 field = int(field)
-            except ValueError :
+            except ValueError:
                 show_error("Le champ doit être un nombre entier")
                 continue
         return field.lower() if lower else field
-    
-
-
-
