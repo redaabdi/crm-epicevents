@@ -1,6 +1,6 @@
 from rich.console import Console
 from rich.table import Table
-from rich.prompt import Prompt, Confirm
+from rich.prompt import Prompt
 from views.app_view import ask_new_field, ask_update_field
 
 console = Console()

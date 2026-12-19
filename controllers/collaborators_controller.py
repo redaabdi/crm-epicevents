@@ -21,14 +21,17 @@ def display_collaborators(session):
     collaborators_view.show_collaborators(collaborators)
 
 
-def create_collaborator(session):
-    user = authentication_controller.get_user_from_token(session)
-    if not user:
-        return
-    if not has_permission(user, "create_collaborator"):
-        return
+def create_collaborator(session, first_user=False):
+    if not first_user :
+        user = authentication_controller.get_user_from_token(session)
+        if not user:
+            return
+        if not has_permission(user, "create_collaborator"):
+            return
+        departments = session.scalars(select(Department).order_by(Department.name)).all()
+    else :
+        departments = session.scalars(select(Department).where(Department.name == "gestion")).all()
 
-    departments = session.scalars(select(Department).order_by(Department.name)).all()
     data = collaborators_view.ask_new_collaborator(departments)
 
     already_exists = session.scalar(

@@ -3,7 +3,6 @@ from sqlalchemy.orm import joinedload
 from models.models import Client
 from views import app_view, clients_view
 from controllers import authentication_controller
-from services.security import hash_password
 from services.permissions import has_permission
 
 def display_all_clients(session):
