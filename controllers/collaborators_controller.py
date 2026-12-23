@@ -5,8 +5,8 @@ from services.permissions import has_permission
 from views import app_view, collaborators_view
 from controllers import authentication_controller
 from sqlalchemy.orm import joinedload
-from sqlalchemy.exc import SQLAlchemyError
-
+from sqlalchemy.exc import IntegrityError
+import sentry_sdk
 
 def display_collaborators(session):
     user = authentication_controller.get_user_from_token(session)
@@ -58,6 +58,7 @@ def create_collaborator(session, first_user=False):
     session.add(collaborator)
     session.commit()
     app_view.show_success(f"Collaborateur « {collaborator.full_name} » créé.")
+    sentry_sdk.capture_message(f"Collaborateur créé. Identifiant : {collaborator.id}", level="info")
 
 
 def update_collaborator(session):
@@ -106,6 +107,7 @@ def update_collaborator(session):
     app_view.show_success(
         f"Collaborateur « {collaborator.full_name} » modifié."
     )
+    sentry_sdk.capture_message(f"Collaborateur modifié. Identifiant : {collaborator.id}", level="info")
 
 
 def delete_collaborator(session):
@@ -126,12 +128,14 @@ def delete_collaborator(session):
         return
 
     try:
+        collaborator_id = collaborator.id
         session.delete(collaborator)
         session.commit()
-    except SQLAlchemyError:
+    except IntegrityError:
         session.rollback()
         app_view.show_error(
             "Suppression impossible : ce collaborateur est lié à des clients."
         )
         return
+    sentry_sdk.capture_message(f"Collaborateur supprimé. Identifiant : {collaborator_id}", level="info")
     app_view.show_success("Collaborateur supprimé.")

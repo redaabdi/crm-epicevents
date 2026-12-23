@@ -1,5 +1,7 @@
 from controllers.app_controller import run
 import sys
+import os
+import sentry_sdk
 from sqlalchemy import select
 from controllers.collaborators_controller import create_collaborator
 from models.models import Department, Collaborator
@@ -27,6 +29,12 @@ def create_user():
 
 
 def main():
+    sentry_sdk.init(
+        dsn=os.getenv("SENTRY_DSN"),
+        data_collection={
+            "stack_frame_variables": False,
+        },
+    )
     if len(sys.argv) > 1 and sys.argv[1] == "createuser":
         create_user()
     else:

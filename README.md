@@ -112,7 +112,8 @@ DB_PASSWORD=le_mot_de_passe_du_role
 DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=epicevents
-JWT_SECRET=une_longue_chaine_aleatoire
+JWT_SECRET=une_chaine_aleatoire
+SENTRY_DSN=LE DSN qui vous a été fourni ou le votre sur sentry.io ou laissez le vide si vous ne souhaitez pas journaliser.
 ```
 
 | Variable | Rôle |

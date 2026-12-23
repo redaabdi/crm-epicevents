@@ -4,6 +4,7 @@ from models.models import Contract, Client
 from views import app_view, contracts_view
 from controllers import authentication_controller
 from services.permissions import has_permission
+import sentry_sdk
 
 
 def display_all_contracts(session):
@@ -102,6 +103,8 @@ def create_contract(session):
     app_view.show_success(
         f"Contrat pour « {contract.client.full_name} » créé."
     )
+    if contract.is_signed :
+        sentry_sdk.capture_message(f"Contrat signé. Identifiant du contrat : {contract.id}", level="info")
 
 
 def update_contract(session):
@@ -131,11 +134,14 @@ def update_contract(session):
     if not contract:
         return
 
+    was_signed = contract.is_signed
     data = contracts_view.ask_update_contract(contract)
 
     contract.total_amount = data["total_amount"]
     contract.amount_remaining = data["amount_remaining"]
     contract.is_signed = data["is_signed"]
+    if not was_signed and contract.is_signed :
+        sentry_sdk.capture_message(f"Contrat signé. Identifiant du contrat : {contract.id}", level="info")
 
     session.commit()
     app_view.show_success(
