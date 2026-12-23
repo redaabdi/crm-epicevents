@@ -1,5 +1,4 @@
 from sqlalchemy import select
-
 from models.models import Collaborator
 from services.security import verify_password
 from services import jwt_service

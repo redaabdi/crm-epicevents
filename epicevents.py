@@ -1,8 +1,9 @@
-from controllers.app_controller import run
+
 import sys
 import os
 import sentry_sdk
 from sqlalchemy import select
+from controllers.app_controller import run
 from controllers.collaborators_controller import create_collaborator
 from models.models import Department, Collaborator
 from views import app_view

@@ -74,14 +74,14 @@ def ask_update_contract(contract):
         "\n[dim italic]Entrée = conserver la valeur actuelle.[/dim italic]"
     )
     total_amount = ask_update_field(
-        "total_amount", default_field=contract.total_amount, decimal=True
+        "total_amount", default_field=str(contract.total_amount), decimal=True
     )
     amount_remaining = ask_update_field(
         "amount_remaining",
         default_field=contract.amount_remaining,
         decimal=True,
     )
-    is_signed = Confirm.ask("Contrat signé ?", default=contract.is_signed)
+    is_signed = Confirm.ask("Contrat signé ?", default=str(contract.is_signed))
 
     return {
         "total_amount": total_amount,
