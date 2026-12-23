@@ -73,6 +73,10 @@ def create_event(session):
         .order_by(Contract.id)
     ).all()
 
+    if not signed_contracts_of_my_clients:
+        app_view.show_error("Aucun contrat signé disponible.")
+        return
+    
     data = events_view.ask_new_event(signed_contracts_of_my_clients)
 
     event = Event(

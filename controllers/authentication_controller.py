@@ -8,7 +8,7 @@ from views import app_view
 
 def authenticate(session, email, password):
     collaborator = session.scalar(
-        select(Collaborator).where(Collaborator.email == email.strip().lower())
+        select(Collaborator).where(Collaborator.email == email.lower())
     )
     if collaborator and verify_password(collaborator.password_hash, password):
         return collaborator

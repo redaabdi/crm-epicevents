@@ -24,8 +24,8 @@ def show_events(events):
         table.add_row(
             e.name,
             e.contract.client.full_name,
-            e.date_start.strftime("%d/%m/%Y"),
-            e.date_end.strftime("%d/%m/%Y"),
+            e.date_start.strftime("%d/%m/%Y %H:%M"),
+            e.date_end.strftime("%d/%m/%Y %H:%M"),
             (
                 e.support_collaborator.full_name
                 if e.support_collaborator
@@ -91,12 +91,12 @@ def ask_update_event_for_support(event):
     name = ask_update_field("Nom de l'évènement", default_field=event.name)
     date_start = ask_update_field(
         "Date de début",
-        default_field=event.date_start.strftime("%d/%m/%Y"),
+        default_field=event.date_start.strftime("%d/%m/%Y %H:%M"),
         date=True,
     )
     date_end = ask_update_field(
         "Date de fin",
-        default_field=event.date_end.strftime("%d/%m/%Y"),
+        default_field=event.date_end.strftime("%d/%m/%Y %H:%M"),
         date=True,
     )
     location = ask_update_field("Adresse", default_field=event.location)

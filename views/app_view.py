@@ -64,9 +64,9 @@ def ask_new_field(
                 continue
         if date:
             try:
-                field = datetime.strptime(field, "%d/%m/%Y")
+                field = datetime.strptime(field, "%d/%m/%Y %H:%M")
             except ValueError:
-                show_error("Format attendu : JJ/MM/AAAA")
+                show_error("Format attendu : JJ/MM/AAAA HH:MM")
                 continue
         if integer:
             try:
@@ -99,9 +99,9 @@ def ask_update_field(
                 continue
         if date:
             try:
-                field = datetime.strptime(field, "%d/%m/%Y")
+                field = datetime.strptime(field, "%d/%m/%Y %H:%M")
             except ValueError:
-                show_error("Format attendu : JJ/MM/AAAA")
+                show_error("Format attendu : JJ/MM/AAAA HH:MM")
                 continue
         if integer:
             try:

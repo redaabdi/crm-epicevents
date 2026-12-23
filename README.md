@@ -1,6 +1,6 @@
 # EpicEvents CRM
 
-EpicEvents est un CRM (Customer Relationship Management) en ligne de commande développé pour Epic Events, une entreprise qui organise des évènements (fêtes, réunions professionnelles, manifestations hors les murs). Il permet de gérer les clients, les contrats et les évènements, tout en facilitant la communication entre les trois départements de l'entreprise : **gestion**, **commercial** et **support**.
+EpicEvents est un CRM (Customer Relationship Management) en ligne de commande développé pour Epic Events, une entreprise qui organise des évènements (fêtes, réunions professionnelles, manifestations hors les murs). Il permet, en tant que collaborateur de l'entreprise, de gérer les clients, les contrats et les évènements.
 
 ## Prérequis
 
@@ -153,11 +153,9 @@ Connectez-vous avec l'email et le mot de passe du collaborateur créé.
 
 Chaque collaborateur n'a accès qu'aux actions dont il a besoin (principe du moindre privilège). Les menus n'affichent que les options autorisées.
 
-| Département | Actions possibles |
-|---|---|
-| **Gestion** | Créer, modifier et supprimer des collaborateurs ; créer et modifier tous les contrats ; afficher les évènements sans support ; associer un support à un évènement |
-| **Commercial** | Créer des clients et modifier ses propres clients ; modifier les contrats de ses clients ; filtrer ses contrats ; créer un évènement pour un de ses clients ayant un contrat signé |
-| **Support** | Afficher ses évènements ; modifier les évènements dont il est responsable |
+**Gestion** : Créer, modifier et supprimer des collaborateurs ; créer et modifier tous les contrats ; afficher les évènements sans support ; associer un support à un évènement
+**Commercial** : Créer des clients et modifier ses propres clients ; modifier les contrats de ses clients ; filtrer ses contrats ; créer un évènement pour un de ses clients ayant un contrat signé
+**Support** : Afficher ses évènements ; modifier les évènements dont il est responsable
 
 
 ## Technologies utilisées

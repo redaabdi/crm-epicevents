@@ -25,6 +25,7 @@ def show_contracts(contracts):
             c.date_created.strftime("%d/%m/%Y"),
             "Oui" if c.is_signed else "Non",
         )
+        
     console.print(table)
 
 

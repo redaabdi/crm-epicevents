@@ -84,6 +84,11 @@ def create_contract(session):
         return
 
     clients = session.scalars(select(Client).order_by(Client.id)).all()
+
+    if not clients:
+        app_view.show_error("Aucun client disponible.")
+        return
+
     data = contracts_view.ask_new_contract(clients)
 
     contract = Contract(

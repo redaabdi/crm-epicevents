@@ -77,7 +77,7 @@ def ask_update_collaborator(collaborator, departments):
         "Mot de passe", default_field="", password=True
     )
 
-    console.print("\nDépartement :")
+    console.print("\nDépartements :")
     for department in departments:
         console.print(f"{department.id}. {department.name}")
     department_id = Prompt.ask(
