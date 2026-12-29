@@ -29,8 +29,8 @@ def show_menu(title, labels):
         console.print(f"{index}. {label}")
         index += 1
     console.print(
-        "\n[dim italic]Les options affichées"
-        "dépendent de vos droits.[/dim italic]\n"
+        "\n[dim italic]Les options affichées dépendent\n"
+        "de vos droits.[/dim italic]\n"
     )
     choice = Prompt.ask(
         "Votre choix",

@@ -12,7 +12,7 @@ from services.security import hash_password
 
 @pytest.fixture
 def session():
-    """Base SQLite en mémoire : on ne touche pas à la base PostgreSQL."""
+    """Base SQLite en mémoire pour ne pas toucher à PostgreSQL."""
     engine = create_engine("sqlite://")
     Base.metadata.create_all(engine)
     with Session(engine) as session:
@@ -21,7 +21,6 @@ def session():
 
 @pytest.fixture
 def collaborators(session):
-    """Un collaborateur par département."""
     collaborators = {}
     for number, department in enumerate(("gestion", "commercial", "support"), 1):
         collaborators[department] = Collaborator(
@@ -65,7 +64,7 @@ def contract(session, client):
 
 @pytest.fixture
 def login_as(monkeypatch):
-    """Simule un utilisateur connecté, sans passer par le jeton."""
+    """Simule un utilisateur connecté sans token nécéssaire."""
 
     def login(collaborator):
         monkeypatch.setattr(
