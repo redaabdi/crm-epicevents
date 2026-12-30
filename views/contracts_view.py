@@ -10,7 +10,7 @@ def show_contracts(contracts):
     if not contracts:
         console.print("Aucun contrat associé à la base.")
         return
-    table = Table(title="Contrat")
+    table = Table(title="Contrat", show_lines=True)
     table.add_column("Client associé")
     table.add_column("Montant total")
     table.add_column("Montant restant à payer")

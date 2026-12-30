@@ -10,7 +10,7 @@ def show_collaborators(collaborators):
     if not collaborators:
         console.print("Aucun collaborateur.")
         return
-    table = Table(title="Collaborateurs")
+    table = Table(title="Collaborateurs", show_lines=True)
     table.add_column("Numéro d'employé")
     table.add_column("Nom complet")
     table.add_column("Email")

@@ -10,7 +10,7 @@ def show_events(events):
     if not events:
         console.print("Aucun évènement associé à la base.")
         return
-    table = Table(title="Évènements")
+    table = Table(title="Évènements", show_lines=True)
     table.add_column("Nom")
     table.add_column("Client associé")
     table.add_column("Date de début")

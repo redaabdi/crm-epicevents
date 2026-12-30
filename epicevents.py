@@ -16,10 +16,11 @@ def create_user():
     Base.metadata.create_all(engine)
     with SessionLocal() as session:
         existing = set(session.scalars(select(Department.name)).all())
-        for name in DEPARTMENTS:
-            if name not in existing:
-                session.add(Department(name=name))
-        session.commit()
+        if not existing :
+            for name in DEPARTMENTS:
+                if name not in existing:
+                    session.add(Department(name=name))
+            session.commit()
         if session.scalar(select(Collaborator.id).limit(1)) is not None:
             app_view.show_error(
                 "Un collaborateur existe déjà : "
