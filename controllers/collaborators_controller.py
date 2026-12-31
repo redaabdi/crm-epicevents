@@ -121,7 +121,7 @@ def delete_collaborator(session):
         select(Collaborator).options(joinedload(Collaborator.department))
     ).all()
     collaborator = collaborators_view.ask_choose_collaborator(collaborators)
-    if not collaborator:
+    if not collaborator :
         return
 
     if not app_view.confirm(f"Supprimer « {collaborator.full_name} » ?"):
@@ -137,5 +137,4 @@ def delete_collaborator(session):
             "Suppression impossible : ce collaborateur est lié à des clients."
         )
         return
-    sentry_sdk.capture_message(f"Collaborateur supprimé. Identifiant : {collaborator_id}", level="info")
     app_view.show_success("Collaborateur supprimé.")

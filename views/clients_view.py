@@ -10,7 +10,7 @@ def show_clients(clients):
     if not clients:
         console.print("Aucun client.")
         return
-    table = Table(title="Client", show_lines=True)
+    table = Table(title="Clients", show_lines=True)
 
     for column in (
         "Nom complet",
